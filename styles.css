@@ -1,0 +1,104 @@
+/* Design tokens -- change these first to re-theme the whole site. */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f6f8;
+  --text: #1c2430;
+  --muted: #5b6675;
+  --accent: #2f6fed;
+  --accent-contrast: #ffffff;
+  --border: #dde1e7;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --measure: 68ch;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12161c;
+    --surface: #1b212a;
+    --text: #eef1f5;
+    --muted: #a5afbd;
+    --accent: #7aa2ff;
+    --accent-contrast: #0b1020;
+    --border: #2c3542;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; color: var(--text); background: var(--bg); }
+img, svg, video { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0 0 0.5em; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; max-width: var(--measure); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--accent); color: var(--accent-contrast); padding: 0.6rem 1rem; z-index: 100; }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+.container { width: min(100% - 2rem, 1100px); margin-inline: auto; }
+
+/* Header + navigation */
+.site-header { border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 50; }
+.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 64px; }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; }
+.nav-toggle { display: none; background: none; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 0.45rem 0.8rem; font: inherit; cursor: pointer; }
+.nav ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.nav a { color: var(--text); text-decoration: none; padding: 0.4rem 0.2rem; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+@media (max-width: 720px) {
+  .nav-toggle { display: inline-block; }
+  .nav { display: none; position: absolute; left: 0; right: 0; top: 64px; background: var(--bg); border-bottom: 1px solid var(--border); padding: 0.5rem 1rem 1rem; }
+  .nav.is-open { display: block; }
+  .nav ul { flex-direction: column; gap: 0.25rem; }
+  .nav a { display: block; padding: 0.7rem 0.2rem; }
+}
+
+/* Sections. Forgiving on purpose: a section written without the .section / .container helper classes still gets padding and a centred column,
+   so a page never ends up with text glued to the window edge. */
+main > section { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+main > section > :not(.container) { width: min(100% - 2rem, 1100px); margin-inline: auto; }
+.section { padding: clamp(3rem, 8vw, 5.5rem) 0; }
+.section-alt { background: var(--surface); }
+.section-title { text-align: center; margin-bottom: 2rem; }
+.section-title p { margin-inline: auto; color: var(--muted); }
+
+.hero { padding: clamp(3.5rem, 10vw, 7rem) 0; }
+.hero p { font-size: 1.2rem; color: var(--muted); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.btn { display: inline-block; padding: 0.8rem 1.4rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid var(--accent); color: var(--accent); background: transparent; cursor: pointer; font: inherit; font-weight: 600; }
+.btn:hover { background: var(--surface); }
+.btn-primary { background: var(--accent); color: var(--accent-contrast); }
+.btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+.section-alt .card { background: var(--bg); }
+.card h3 { margin-bottom: 0.4rem; }
+.card p { color: var(--muted); margin-bottom: 0; }
+
+.split { display: grid; gap: 2rem; align-items: center; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.badge { display: inline-block; font-size: 0.85rem; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.2rem 0.7rem; margin-bottom: 1rem; }
+
+/* Forms (contact) */
+.form { display: grid; gap: 1rem; max-width: 520px; }
+.form label { font-weight: 600; display: block; margin-bottom: 0.3rem; }
+.form input, .form textarea { width: 100%; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.7rem 0.8rem; }
+.form textarea { min-height: 140px; resize: vertical; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: 0.95rem; }
+.site-footer .container { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+.site-footer a { color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
